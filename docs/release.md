@@ -6,8 +6,11 @@ One version for the server, the web app and the Android app.
 2. release-please keeps a release pull request open with the next version and changelog.
 3. Merging it tags `vX.Y.Z`, pushes the signed image `ghcr.io/kanareklife/car:X.Y.Z`
    and attaches the signed `car-X.Y.Z.apk` to the GitHub Release.
-4. Servers can now move to the new image. On phones, [Obtainium](https://github.com/ImranR98/Obtainium)
-   can follow the GitHub releases.
+4. Servers can now move to the new image.
+
+`/android` on the server always leads to the newest app. Installed apps look at `update.json` of the
+newest release once a day and update themselves while they aren't in use. The first time, allow it in
+the app's settings. Android accepts only updates signed with the same key.
 
 ## Set up once
 

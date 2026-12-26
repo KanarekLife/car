@@ -34,6 +34,7 @@ export function Settings() {
     </label>
   );
   const mcp = me!.url + "/mcp";
+  const app = me!.url + "/android";
   return (
     <main className="page">
       <h1>Settings</h1>
@@ -75,7 +76,15 @@ export function Settings() {
         Download backup
       </a>
 
-      <h2>Phones</h2>
+      <h2>Android app</h2>
+      <p>Works without a connection and updates itself. Open this address on your phone, then open the downloaded file to install it.</p>
+      <div className="line">
+        <code>{app}</code>
+        <button onClick={() => run(async () => (await navigator.clipboard.writeText(app), toast({ text: "Address copied" })))}>Copy</button>
+      </div>
+      <a className="button" href="/android">
+        Download the app
+      </a>
       {devices.data?.length === 0 && <p>No phone is signed in.</p>}
       {devices.data?.map((d) => (
         <div key={d.id} className="line">

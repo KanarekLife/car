@@ -48,9 +48,17 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk "$apk"
           "$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)" verify --print-certs "$apk"
           sha256sum "$apk" > "$apk.sha256"
+          # Names that stay the same, for /android and the app's own updates.
+          cp "$apk" car.apk
+          code=$("$(find "$ANDROID_HOME/build-tools" -name aapt2 | sort -V | tail -1)" dump badging "$apk" | sed -n "s/^package:.* versionCode='\([0-9]*\)'.*/\1/p")
+          jq -n --arg version "$VERSION" --argjson version_code "$code" --arg sha256 "$(cut -d' ' -f1 "$apk.sha256")" \
+            '{$version, $version_code, apk: "car.apk", $sha256}' | tee update.json
       - name: Attach it to the GitHub Release
         if: inputs.version
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: v${{ inputs.version }}
-        run: gh release upload "$TAG" car-*.apk car-*.apk.sha256 --clobber
+        # update.json goes last: phones look for the app as soon as it is there.
+        run: |
+          gh release upload "$TAG" car-*.apk car-*.apk.sha256 car.apk --clobber
+          gh release upload "$TAG" update.json --clobber

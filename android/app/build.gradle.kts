@@ -44,6 +44,8 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             resValue("string", "app_name", "Car (debug)")
+            // Empty: never updates itself. -Pupdates=http://…/update.json tries updating.
+            buildConfigField("String", "UPDATES", "\"${findProperty("updates") ?: ""}\"")
             // The computer, seen from the emulator; -Pserver=http://localhost:8088 for a phone with `adb reverse`.
             buildConfigField("String", "SERVER", "\"${findProperty("server") ?: "http://10.0.2.2:8088"}\"")
         }
@@ -53,6 +55,7 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             resValue("string", "app_name", "Car")
             buildConfigField("String", "SERVER", "\"\"")
+            buildConfigField("String", "UPDATES", "\"https://github.com/KanarekLife/car/releases/latest/download/update.json\"")
             signingConfigs.getByName("release").takeIf { it.storeFile != null }?.let { signingConfig = it }
         }
     }

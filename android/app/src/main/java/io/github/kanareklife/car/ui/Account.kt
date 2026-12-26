@@ -22,8 +22,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.kanareklife.car.App
 import io.github.kanareklife.car.BuildConfig
+import io.github.kanareklife.car.Updates
 import io.github.kanareklife.car.core.CATEGORY
 import io.github.kanareklife.car.core.CONSUMPTION_UNITS
 import io.github.kanareklife.car.core.Kind
@@ -285,6 +288,9 @@ fun SettingsScreen(repo: Repo, state: State, back: (() -> Unit)?, openCar: (Stri
             }
         }
 
+        val updates = (context.applicationContext as App).updates
+        if (updates.available) UpdateSection(updates, scope)
+
         val mcp = state.me.url + "/mcp"
         Heading("AI agents")
         Lead("Connect an agent such as Claude to this MCP address. It can read your cars and add or change records, but it can't delete any. You can undo all it does in a car's change history.")
@@ -304,6 +310,38 @@ fun SettingsScreen(repo: Repo, state: State, back: (() -> Unit)?, openCar: (Stri
     }
     if (leaving) Ask("Sign out?", "Sign out", { leaving = false }, danger = state.waiting > 0, onConfirm = { leaving = false; run { repo.signOut() } }) {
         Text(if (state.waiting > 0) "${num(state.waiting)} ${if (state.waiting == 1) "change was" else "changes were"} not sent yet and will be lost. Connect to the internet first to keep them." else "Your cars are removed from this phone and stay on the server.")
+    }
+}
+
+@Composable
+private fun UpdateSection(updates: Updates, scope: CoroutineScope) {
+    val state by updates.state.collectAsStateWithLifecycle()
+    var automatic by remember { mutableStateOf(updates.automatic) }
+    var allowed by remember { mutableStateOf(updates.allowed) }
+    LifecycleResumeEffect(Unit) {
+        allowed = updates.allowed
+        onPauseOrDispose { }
+    }
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { allowed = updates.allowed }
+    Heading("App updates")
+    if (!allowed) {
+        Lead("Allow this app to install its own updates. Android asks for this once.")
+        Button("Allow updates") { permission.launch(updates.permission()) }
+        return
+    }
+    Check("Update automatically", automatic, "Once a day, while you aren't using the app") {
+        automatic = it
+        updates.automatic = it
+    }
+    if (state.note != "") Lead(state.note)
+    Button(if (state.busy) "Updating" else state.release?.let { "Update to ${it.version}" } ?: "Check for updates", enabled = !state.busy) {
+        scope.launch {
+            try {
+                updates.update()
+            } catch (e: Exception) {
+                // The note says why.
+            }
+        }
     }
 }
 

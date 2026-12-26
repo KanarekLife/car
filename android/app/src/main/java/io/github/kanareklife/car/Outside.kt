@@ -35,9 +35,26 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonPrimitive
 
 private const val CHANNEL = "deadlines"
+private const val UPDATES = "updates"
 
-fun createChannel(context: Context) = context.getSystemService(NotificationManager::class.java)
-    .createNotificationChannel(NotificationChannel(CHANNEL, "Deadlines", NotificationManager.IMPORTANCE_DEFAULT).apply { description = "Service, inspection, insurance and other deadlines that are close or late" })
+fun createChannel(context: Context) = context.getSystemService(NotificationManager::class.java).createNotificationChannels(
+    listOf(
+        NotificationChannel(CHANNEL, "Deadlines", NotificationManager.IMPORTANCE_DEFAULT).apply { description = "Service, inspection, insurance and other deadlines that are close or late" },
+        NotificationChannel(UPDATES, "App updates", NotificationManager.IMPORTANCE_LOW).apply { description = "When Android wants you to confirm an update" },
+    ),
+)
+
+/** Android wants a confirmation, but only an open app may show its question. */
+@SuppressLint("MissingPermission") // checked first
+fun notifyUpdate(context: Context, ask: Intent) {
+    if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
+    val open = PendingIntent.getActivity(context, 1, ask, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+    NotificationManagerCompat.from(context).notify(
+        UPDATES, 2,
+        NotificationCompat.Builder(context, UPDATES).setSmallIcon(R.drawable.ic_notification).setColor(0xFF00603F.toInt())
+            .setContentTitle("An update is ready").setContentText("Tap to install it").setContentIntent(open).setAutoCancel(true).build(),
+    )
+}
 
 private fun open(context: Context, page: String, car: String?) = PendingIntent.getActivity(
     context, 0, Intent(Intent.ACTION_VIEW, Uri.parse("carapp://open/$page" + (car?.let { "?car=$it" } ?: "")), context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),

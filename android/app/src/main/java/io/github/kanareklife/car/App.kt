@@ -26,16 +26,25 @@ class App : Application() {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     lateinit var repo: Repo
         private set
+    lateinit var updates: Updates
+        private set
+    private val use = InUse()
+    val visible get() = use.visible
+    val inUse get() = use.recently
 
     override fun onCreate() {
         super.onCreate()
+        registerActivityLifecycleCallbacks(use)
         val session = Session(this)
-        repo = Repo(this, session, Api(session), Db(this), { refreshOutside(this) }, { requestSync(this) })
+        val api = Api(session)
+        updates = Updates(this, api.http)
+        repo = Repo(this, session, api, Db(this), { refreshOutside(this) }, { requestSync(this) })
         createChannel(this)
         val work = WorkManager.getInstance(this)
         // The first needs no connection: deadlines come closer offline too.
         work.enqueueUniquePeriodicWork("deadlines", ExistingPeriodicWorkPolicy.KEEP, PeriodicWorkRequestBuilder<DeadlineWorker>(8, TimeUnit.HOURS).build())
         work.enqueueUniquePeriodicWork("sync", ExistingPeriodicWorkPolicy.KEEP, PeriodicWorkRequestBuilder<SyncWorker>(6, TimeUnit.HOURS).setConstraints(ONLINE).build())
+        scheduleUpdates(this)
         scope.launch { repo.load() }
     }
 }

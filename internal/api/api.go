@@ -106,6 +106,9 @@ func read(w http.ResponseWriter, r *http.Request, limit int64, v any) error {
 	return nil
 }
 
+// apkURL is the app of the newest GitHub release (.github/workflows/android.yml).
+const apkURL = "https://github.com/KanarekLife/car/releases/latest/download/car.apk"
+
 // Handler is the whole site.
 func (s *Server) Handler() http.Handler {
 	api := http.NewServeMux()
@@ -154,6 +157,8 @@ func (s *Server) Handler() http.Handler {
 		}
 		io.WriteString(w, "ok")
 	})
+	// Always the newest app, without signing in.
+	root.Handle("GET /android", http.RedirectHandler(apkURL, http.StatusFound))
 	root.Handle("/mcp", s.Auth.RequireAgent(s.MCP))
 	root.Handle("/", guarded)
 	return headers(root)

@@ -260,3 +260,10 @@ func TestMCP(t *testing.T) {
 	call("get_monthly_costs", object{"car_id": "c"}, true)
 	call("list_records", object{"car_id": "other", "kind": "cost"}, false)
 }
+
+func TestAndroidDownload(t *testing.T) {
+	c := start(t)
+	if to := c.do("GET", "/android", nil, http.StatusFound, nil).Header.Get("Location"); to != apkURL {
+		t.Fatal(to)
+	}
+}

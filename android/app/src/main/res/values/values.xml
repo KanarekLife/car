@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="asphalt">#3C4341</color>
+    <string name="add_refueling">Add refueling</string>
+    <string name="widget_description">What is due next, and a button to add a refueling</string>
+    <string name="widget_empty">Nothing is due</string>
+    <!-- Shown when choosing the widget. -->
+    <string name="widget_sample_name1">Oil change</string>
+    <string name="widget_sample_left1">1\u00a0850 km</string>
+    <string name="widget_sample_name2">Inspection</string>
+    <string name="widget_sample_left2">23 days</string>
+    <style name="Theme.Car" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/asphalt</item>
+    </style>
+    <style name="WidgetSign">
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

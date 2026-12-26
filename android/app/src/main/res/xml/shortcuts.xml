@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="refueling"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/add_refueling">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="carapp://open/refueling" />
+    </shortcut>
+</shortcuts>

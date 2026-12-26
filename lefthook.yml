@@ -1,0 +1,16 @@
+# Optional: `make hooks` installs these. CI runs the same checks.
+commit-msg:
+  commands:
+    commitlint:
+      run: npx --yes @commitlint/cli@21.3.0 --edit {1}
+
+pre-push:
+  parallel: true
+  commands:
+    go:
+      run: go vet ./... && test -z "$(gofmt -l cmd internal migrations web/embed.go)"
+    web:
+      root: web/
+      run: pnpm typecheck
+    prepublish:
+      run: scripts/prepublish-check.sh

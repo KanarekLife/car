@@ -1,0 +1,265 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    ":semanticCommits",
+    ":semanticCommitScope(deps)",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "timezone": "Europe/Warsaw",
+  "schedule": [
+    "* * * * 1"
+  ],
+  "enabledManagers": [
+    "gomod",
+    "npm",
+    "gradle",
+    "gradle-wrapper",
+    "github-actions",
+    "dockerfile",
+    "mise",
+    "custom.regex"
+  ],
+  "dockerfile": {
+    "managerFilePatterns": [
+      "/(^|/)Containerfile$/"
+    ]
+  },
+  "postUpdateOptions": [
+    "gomodTidy",
+    "pnpmDedupe"
+  ],
+  "minimumReleaseAge": "3 days",
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": [
+      "security"
+    ],
+    "minimumReleaseAge": null,
+    "schedule": [
+      "at any time"
+    ],
+    "automergeSchedule": [
+      "at any time"
+    ]
+  },
+  "automerge": false,
+  "automergeType": "pr",
+  "automergeStrategy": "rebase",
+  "prHourlyLimit": 0,
+  "packageRules": [
+    {
+      "description": "Go modules: one weekly PR for all minor and patch updates.",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "groupName": "go modules (non-major)"
+    },
+    {
+      "description": "The Go toolchain (go directive) gets its own PR: it also moves CI and govulncheck's stdlib baseline. The Containerfile's golang:1.x tag follows separately.",
+      "matchManagers": [
+        "gomod"
+      ],
+      "matchDepTypes": [
+        "golang",
+        "toolchain"
+      ],
+      "groupName": "go toolchain"
+    },
+    {
+      "description": "Toolchains in mise.toml (CI installs from it): grouped non-major. Go and pnpm join the go.mod / packageManager PRs below, because scripts/check-toolchain.sh fails CI when they differ.",
+      "matchManagers": [
+        "mise"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "toolchains (mise, non-major)"
+    },
+    {
+      "description": "The Go toolchain in mise.toml moves with go.mod's go directive (one PR).",
+      "matchManagers": [
+        "mise"
+      ],
+      "matchPackageNames": [
+        "go"
+      ],
+      "groupName": "go toolchain"
+    },
+    {
+      "description": "pnpm in mise.toml moves with web/package.json packageManager (one PR).",
+      "matchManagers": [
+        "mise"
+      ],
+      "matchPackageNames": [
+        "pnpm"
+      ],
+      "groupName": "pnpm"
+    },
+    {
+      "description": "Web runtime dependencies (shipped in the bundle): grouped, reviewed by hand.",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchDepTypes": [
+        "dependencies"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "web dependencies (non-major)"
+    },
+    {
+      "description": "Web dev dependencies, minor: grouped, reviewed by hand.",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchDepTypes": [
+        "devDependencies"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "groupName": "web dev dependencies (minor)"
+    },
+    {
+      "description": "Web dev dependencies, patch: grouped and merged on their own once CI (ci-ok) passes.",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchDepTypes": [
+        "devDependencies"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "groupName": "web dev dependencies (patch)",
+      "automerge": true
+    },
+    {
+      "description": "pnpm itself (packageManager): its own PR, the lockfile records it.",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchDepTypes": [
+        "packageManager"
+      ],
+      "groupName": "pnpm"
+    },
+    {
+      "description": "Android (Gradle) libraries and plugins: grouped non-major.",
+      "matchManagers": [
+        "gradle"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "android dependencies (non-major)"
+    },
+    {
+      "description": "Android test-only libraries, patch: merged on their own once CI passes.",
+      "matchManagers": [
+        "gradle"
+      ],
+      "matchPackageNames": [
+        "junit:junit",
+        "org.robolectric:robolectric",
+        "com.squareup.okhttp3:mockwebserver3",
+        "androidx.test**"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "groupName": "android test dependencies (patch)",
+      "automerge": true
+    },
+    {
+      "description": "GitHub Actions (CI tooling): grouped; patch and digest updates merge on their own once CI passes.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "github actions"
+    },
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "patch",
+        "digest"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "Container base images (Containerfile) and pinned tool versions: grouped non-major.",
+      "matchManagers": [
+        "dockerfile",
+        "custom.regex"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "groupName": "container images and tools (non-major)"
+    },
+    {
+      "description": "PostgreSQL (CI services, tests): stay on the production major; never cross a major automatically.",
+      "matchPackageNames": [
+        "postgres",
+        "docker.io/library/postgres"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Our own image is not updated by Renovate.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/kanareklife/**"
+      ],
+      "enabled": false
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Go tools run with `go run …@vX.Y.Z` in workflows and the Makefile (govulncheck).",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/.+\\.ya?ml$/",
+        "/^Makefile$/"
+      ],
+      "matchStrings": [
+        "go run (?<depName>golang\\.org/x/vuln)/cmd/govulncheck@(?<currentValue>v\\d+\\.\\d+\\.\\d+)"
+      ],
+      "datasourceTemplate": "go"
+    },
+    {
+      "customType": "regex",
+      "description": "npm CLIs run with npx (commitlint, lefthook) in workflows, lefthook.yml and the Makefile.",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/.+\\.ya?ml$/",
+        "/^lefthook\\.yml$/",
+        "/^Makefile$/"
+      ],
+      "matchStrings": [
+        "npx --yes (?<depName>@commitlint/cli|lefthook)@(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ],
+      "datasourceTemplate": "npm"
+    }
+  ]
+}

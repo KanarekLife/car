@@ -1,0 +1,16 @@
+/bin/
+/data/
+/deploy-draft/
+.env
+/web/node_modules/
+/web/dist/*
+!/web/dist/.gitkeep
+*.tsbuildinfo
+/android/.gradle/
+/android/.kotlin/
+/android/build/
+/android/app/build/
+/android/local.properties
+*.jks
+*.p12
+keystore.properties

@@ -1,0 +1,12 @@
+.git
+.github
+.env
+.env.*
+bin/
+data/
+deploy-draft/
+android/
+docs/
+testdata/
+web/node_modules/
+web/dist/

@@ -1,0 +1,56 @@
+# Checks the Android app, or builds the signed release.
+# Secrets for a release: ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+# ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD (docs/release.md).
+name: android
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: Release version X.Y.Z; empty runs the checks only
+        type: string
+        default: ""
+  workflow_dispatch:
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.version && format('refs/tags/v{0}', inputs.version) || '' }}
+      - uses: ./.github/actions/toolchain
+        with:
+          tools: java
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          cache-read-only: ${{ inputs.version != '' }}
+      - run: ./gradlew testDebugUnitTest lintDebug assembleDebug
+      - name: Build the signed release
+        if: inputs.version
+        env:
+          VERSION: ${{ inputs.version }}
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          grep -qx "VERSION_NAME=$VERSION" version.properties || { echo "::error::version.properties is not at $VERSION"; exit 1; }
+          [ -n "$KEYSTORE" ] || { echo "::error::ANDROID_KEYSTORE_BASE64 is not set"; exit 1; }
+          echo "$KEYSTORE" | base64 -d > "$ANDROID_KEYSTORE_FILE"
+          ./gradlew assembleRelease
+          rm "$ANDROID_KEYSTORE_FILE"
+          apk="car-$VERSION.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$apk"
+          "$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)" verify --print-certs "$apk"
+          sha256sum "$apk" > "$apk.sha256"
+      - name: Attach it to the GitHub Release
+        if: inputs.version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ inputs.version }}
+        run: gh release upload "$TAG" car-*.apk car-*.apk.sha256 --clobber

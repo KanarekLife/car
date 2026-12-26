@@ -1,0 +1,132 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  commitlint:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/toolchain
+        with:
+          tools: node
+      - env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: npx --yes @commitlint/cli@21.3.0 --from "$BASE" --to "$HEAD" --verbose
+
+  go:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: car
+          POSTGRES_PASSWORD: car
+          POSTGRES_DB: car
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U car -d car"
+          --health-interval 2s --health-timeout 5s --health-retries 30
+    env:
+      TEST_DATABASE_URL: postgres://car:car@localhost:5432/car?sslmode=disable
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/toolchain
+        with:
+          tools: go
+          go-cache: "true"
+      - name: gofmt
+        run: |
+          out=$(gofmt -l cmd internal migrations web/embed.go)
+          if [ -n "$out" ]; then echo "::error::gofmt needed: $out"; exit 1; fi
+      - run: go mod tidy -diff
+      - run: go vet ./...
+      - run: go test -count=1 ./...
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/toolchain
+        with:
+          tools: node pnpm
+          pnpm-cache: "true"
+      - run: pnpm install --frozen-lockfile
+      - name: Design tokens are up to date
+        run: node ../scripts/gen-tokens.mjs --check
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm audit --prod --audit-level high
+
+  android:
+    uses: ./.github/workflows/android.yml
+
+  container:
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: car:ci
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: Containerfile
+          load: true
+          tags: ${{ env.IMAGE }}
+          build-args: VERSION=0.0.0-ci
+          cache-from: type=gha,scope=ci
+          cache-to: type=gha,scope=ci,mode=max
+      - run: CONTAINER_ENGINE=docker scripts/smoke.sh "$IMAGE" 0.0.0-ci
+      - uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+
+  repository:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/toolchain
+        with:
+          tools: gitleaks actionlint
+      - run: gitleaks git . --redact --verbose --no-banner
+      - run: scripts/check-toolchain.sh
+      - run: actionlint
+
+  # The one check that branch protection requires.
+  ci-ok:
+    if: always()
+    needs: [commitlint, go, web, android, container, repository]
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          case " $RESULTS " in *" failure "*|*" cancelled "*) exit 1 ;; esac

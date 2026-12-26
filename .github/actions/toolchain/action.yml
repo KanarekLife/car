@@ -1,0 +1,46 @@
+# Toolchains for CI jobs, from mise.toml (the one place versions are pinned;
+# scripts/check-toolchain.sh keeps go.mod, web/package.json and the Containerfile
+# in step). jdx/mise-action installs only the tools a job asks for and caches
+# them; the Go module/build cache and the pnpm store are cached here, as
+# actions/setup-go and actions/setup-node did before.
+name: toolchain
+description: Install tools from mise.toml (cached), with optional Go and pnpm caches
+inputs:
+  tools:
+    description: "mise tools to install, space-separated (e.g. \"go\", \"node pnpm\", \"java\")"
+    required: true
+  go-cache:
+    description: Cache the Go module and build caches (keyed on go.sum and mise.toml)
+    default: "false"
+  pnpm-cache:
+    description: Cache the pnpm store (keyed on web/pnpm-lock.yaml)
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - uses: jdx/mise-action@v5 # Node 24
+      with:
+        install_args: ${{ inputs.tools }} # the cache key includes these
+
+    - name: Go cache
+      if: inputs.go-cache == 'true'
+      uses: actions/cache@v6
+      with:
+        path: |
+          ~/go/pkg/mod
+          ~/.cache/go-build
+        key: go-${{ runner.os }}-${{ hashFiles('mise.toml', 'go.sum') }}
+
+    - name: pnpm store path
+      id: pnpm
+      if: inputs.pnpm-cache == 'true'
+      shell: bash
+      working-directory: web
+      run: echo "store=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+    - name: pnpm cache
+      if: inputs.pnpm-cache == 'true'
+      uses: actions/cache@v6
+      with:
+        path: ${{ steps.pnpm.outputs.store }}
+        key: pnpm-${{ runner.os }}-${{ hashFiles('mise.toml', 'web/pnpm-lock.yaml') }}
+        restore-keys: pnpm-${{ runner.os }}-

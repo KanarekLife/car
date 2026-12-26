@@ -1,0 +1,83 @@
+{
+ "today": "2026-12-26",
+ "guess": true,
+ "records": [
+  {
+   "id": "c1",
+   "car_id": "c1",
+   "kind": "car",
+   "data": {
+    "name": "New",
+    "currency": "PLN",
+    "distance_unit": "km",
+    "volume_unit": "l",
+    "initial_odometer": 10
+   }
+  }
+ ],
+ "want": {
+  "today": "2026-12-26",
+  "odometer": 10,
+  "distance_per_day": 0,
+  "deadlines": [],
+  "consumption": [],
+  "months": [
+   {
+    "month": "2026-12",
+    "distance": 0,
+    "costs": {},
+    "total": 0
+   }
+  ],
+  "totals": {
+   "from": "2026-12-26",
+   "to": "2026-12-26",
+   "distance": 0,
+   "costs": {},
+   "gross": 0,
+   "income": 0,
+   "net": 0,
+   "running": 0,
+   "per_distance": 0,
+   "per_month": 0,
+   "per_day": 0
+  },
+  "year": {
+   "from": "2026-12-26",
+   "to": "2026-12-26",
+   "distance": 0,
+   "costs": {},
+   "gross": 0,
+   "income": 0,
+   "net": 0,
+   "running": 0,
+   "per_distance": 0,
+   "per_month": 0,
+   "per_day": 0
+  },
+  "trips": {
+   "count": 0,
+   "open": 0,
+   "distance": 0,
+   "business": 0,
+   "private": 0,
+   "commute": 0,
+   "costs": 0,
+   "by_purpose": [],
+   "by_month": []
+  },
+  "tires": [],
+  "insights": {
+   "unusual": [],
+   "forecast": {
+    "distance": 0,
+    "fuel": 0,
+    "recurring": 0,
+    "service": 0,
+    "total": 0
+   },
+   "value": null
+  },
+  "problems": []
+ }
+}

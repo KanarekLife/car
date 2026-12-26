@@ -1,0 +1,647 @@
+{
+ "today": "2026-12-26",
+ "guess": true,
+ "records": [
+  {
+   "id": "c1",
+   "car_id": "c1",
+   "kind": "car",
+   "data": {
+    "name": "Hybrid",
+    "currency": "EUR",
+    "distance_unit": "km",
+    "volume_unit": "l",
+    "initial_odometer": 0,
+    "purchase_date": "2026-01-31",
+    "purchase_price": 3000000,
+    "amortization_months": 36,
+    "current_value": 2700000,
+    "current_value_date": "2026-06-01",
+    "sold_date": "2026-10-15",
+    "sale_price": 2600000,
+    "tanks": [
+     {
+      "id": "b",
+      "category": "electricity",
+      "capacity": 12000
+     },
+     {
+      "id": "g",
+      "category": "gasoline",
+      "capacity": 40000
+     }
+    ]
+   }
+  },
+  {
+   "id": "g0",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-02-05",
+    "odometer": 400,
+    "volume": 12000,
+    "total": 2000,
+    "category": "gasoline"
+   }
+  },
+  {
+   "id": "e0",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-02-05",
+    "odometer": 400,
+    "volume": 8000,
+    "total": 240,
+    "partial": true,
+    "start_level": 20,
+    "end_level": 80,
+    "category": "electricity",
+    "tank_id": "b"
+   }
+  },
+  {
+   "id": "g1",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-03-05",
+    "odometer": 700,
+    "volume": 12300,
+    "total": 2031,
+    "category": "gasoline"
+   }
+  },
+  {
+   "id": "e1",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-03-05",
+    "odometer": 700,
+    "volume": 8000,
+    "total": 240,
+    "partial": true,
+    "start_level": 20,
+    "end_level": 81,
+    "category": "electricity",
+    "tank_id": "b"
+   }
+  },
+  {
+   "id": "g2",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-04-05",
+    "odometer": 1000,
+    "volume": 12600,
+    "total": 2062,
+    "category": "gasoline"
+   }
+  },
+  {
+   "id": "e2",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-04-05",
+    "odometer": 1000,
+    "volume": 8000,
+    "total": 240,
+    "partial": true,
+    "start_level": 20,
+    "end_level": 82,
+    "category": "electricity",
+    "tank_id": "b"
+   }
+  },
+  {
+   "id": "g3",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-05-05",
+    "odometer": 1300,
+    "volume": 12900,
+    "total": 2093,
+    "category": "gasoline"
+   }
+  },
+  {
+   "id": "e3",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-05-05",
+    "odometer": 1300,
+    "volume": 8000,
+    "total": 240,
+    "partial": true,
+    "start_level": 20,
+    "end_level": 83,
+    "category": "electricity",
+    "tank_id": "b"
+   }
+  },
+  {
+   "id": "g4",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-06-05",
+    "odometer": 1600,
+    "volume": 13200,
+    "total": 2124,
+    "category": "gasoline"
+   }
+  },
+  {
+   "id": "e4",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-06-05",
+    "odometer": 1600,
+    "volume": 8000,
+    "total": 240,
+    "partial": true,
+    "start_level": 20,
+    "end_level": 84,
+    "category": "electricity",
+    "tank_id": "b"
+   }
+  },
+  {
+   "id": "g5",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-07-05",
+    "odometer": 1900,
+    "volume": 13500,
+    "total": 2155,
+    "category": "gasoline"
+   }
+  },
+  {
+   "id": "e5",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-07-05",
+    "odometer": 1900,
+    "volume": 8000,
+    "total": 240,
+    "partial": true,
+    "start_level": 20,
+    "end_level": 85,
+    "category": "electricity",
+    "tank_id": "b"
+   }
+  },
+  {
+   "id": "g6",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-08-05",
+    "odometer": 2200,
+    "volume": 13800,
+    "total": 2186,
+    "category": "gasoline"
+   }
+  },
+  {
+   "id": "e6",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-08-05",
+    "odometer": 2200,
+    "volume": 8000,
+    "total": 240,
+    "partial": true,
+    "start_level": 20,
+    "end_level": 86,
+    "category": "electricity",
+    "tank_id": "b"
+   }
+  },
+  {
+   "id": "g7",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-09-05",
+    "odometer": 2500,
+    "volume": 14100,
+    "total": 2217,
+    "category": "gasoline"
+   }
+  },
+  {
+   "id": "e7",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-09-05",
+    "odometer": 2500,
+    "volume": 8000,
+    "total": 240,
+    "partial": true,
+    "start_level": 20,
+    "end_level": 87,
+    "category": "electricity",
+    "tank_id": "b"
+   }
+  },
+  {
+   "id": "a1",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-03-01",
+    "odometer": 520,
+    "volume": 1000,
+    "total": 900,
+    "category": "additives"
+   }
+  },
+  {
+   "id": "bad",
+   "car_id": "c1",
+   "kind": "odometer",
+   "data": {
+    "date": "2026-05-20",
+    "odometer": 300
+   }
+  }
+ ],
+ "want": {
+  "today": "2026-12-26",
+  "odometer": 2500,
+  "distance_per_day": 11.52,
+  "deadlines": [],
+  "consumption": [
+   {
+    "category": "gasoline",
+    "points": [
+     {
+      "id": "g0",
+      "date": "2026-02-05",
+      "odometer": 400,
+      "distance": 0,
+      "volume": 12000,
+      "total": 2000,
+      "unit_price": 1.667,
+      "consumption": null
+     },
+     {
+      "id": "g1",
+      "date": "2026-03-05",
+      "odometer": 700,
+      "distance": 300,
+      "volume": 12300,
+      "total": 2031,
+      "unit_price": 1.651,
+      "consumption": 4.1
+     },
+     {
+      "id": "g2",
+      "date": "2026-04-05",
+      "odometer": 1000,
+      "distance": 300,
+      "volume": 12600,
+      "total": 2062,
+      "unit_price": 1.637,
+      "consumption": 4.2
+     },
+     {
+      "id": "g3",
+      "date": "2026-05-05",
+      "odometer": 1300,
+      "distance": 300,
+      "volume": 12900,
+      "total": 2093,
+      "unit_price": 1.622,
+      "consumption": 4.3
+     },
+     {
+      "id": "g4",
+      "date": "2026-06-05",
+      "odometer": 1600,
+      "distance": 300,
+      "volume": 13200,
+      "total": 2124,
+      "unit_price": 1.609,
+      "consumption": 4.4
+     },
+     {
+      "id": "g5",
+      "date": "2026-07-05",
+      "odometer": 1900,
+      "distance": 300,
+      "volume": 13500,
+      "total": 2155,
+      "unit_price": 1.596,
+      "consumption": 4.5
+     },
+     {
+      "id": "g6",
+      "date": "2026-08-05",
+      "odometer": 2200,
+      "distance": 300,
+      "volume": 13800,
+      "total": 2186,
+      "unit_price": 1.584,
+      "consumption": 4.6
+     },
+     {
+      "id": "g7",
+      "date": "2026-09-05",
+      "odometer": 2500,
+      "distance": 300,
+      "volume": 14100,
+      "total": 2217,
+      "unit_price": 1.572,
+      "consumption": 4.7
+     }
+    ],
+    "average": 4.4,
+    "lowest": 4.1,
+    "highest": 4.7,
+    "last": 4.7
+   },
+   {
+    "category": "electricity",
+    "points": [
+     {
+      "id": "e0",
+      "date": "2026-02-05",
+      "odometer": 400,
+      "distance": 0,
+      "volume": 8000,
+      "total": 240,
+      "unit_price": 0.3,
+      "consumption": null
+     },
+     {
+      "id": "e1",
+      "date": "2026-03-05",
+      "odometer": 700,
+      "distance": 300,
+      "volume": 8000,
+      "total": 240,
+      "unit_price": 0.3,
+      "consumption": 2.63
+     },
+     {
+      "id": "e2",
+      "date": "2026-04-05",
+      "odometer": 1000,
+      "distance": 300,
+      "volume": 8000,
+      "total": 240,
+      "unit_price": 0.3,
+      "consumption": 2.63
+     },
+     {
+      "id": "e3",
+      "date": "2026-05-05",
+      "odometer": 1300,
+      "distance": 300,
+      "volume": 8000,
+      "total": 240,
+      "unit_price": 0.3,
+      "consumption": 2.63
+     },
+     {
+      "id": "e4",
+      "date": "2026-06-05",
+      "odometer": 1600,
+      "distance": 300,
+      "volume": 8000,
+      "total": 240,
+      "unit_price": 0.3,
+      "consumption": 2.63
+     },
+     {
+      "id": "e5",
+      "date": "2026-07-05",
+      "odometer": 1900,
+      "distance": 300,
+      "volume": 8000,
+      "total": 240,
+      "unit_price": 0.3,
+      "consumption": 2.63
+     },
+     {
+      "id": "e6",
+      "date": "2026-08-05",
+      "odometer": 2200,
+      "distance": 300,
+      "volume": 8000,
+      "total": 240,
+      "unit_price": 0.3,
+      "consumption": 2.63
+     },
+     {
+      "id": "e7",
+      "date": "2026-09-05",
+      "odometer": 2500,
+      "distance": 300,
+      "volume": 8000,
+      "total": 240,
+      "unit_price": 0.3,
+      "consumption": 2.63
+     }
+    ],
+    "average": 2.63,
+    "lowest": 2.63,
+    "highest": 2.63,
+    "last": 2.63
+   },
+   {
+    "category": "additives",
+    "points": [
+     {
+      "id": "a1",
+      "date": "2026-03-01",
+      "odometer": 520,
+      "distance": 0,
+      "volume": 1000,
+      "total": 900,
+      "unit_price": 9,
+      "consumption": null
+     }
+    ],
+    "average": null,
+    "lowest": null,
+    "highest": null,
+    "last": null
+   }
+  ],
+  "months": [
+   {
+    "month": "2026-01",
+    "distance": 80,
+    "costs": {
+     "purchase": 83333
+    },
+    "total": 83333
+   },
+   {
+    "month": "2026-02",
+    "distance": 440,
+    "costs": {
+     "fuel": 2240,
+     "purchase": 83333
+    },
+    "total": 85573
+   },
+   {
+    "month": "2026-03",
+    "distance": 441,
+    "costs": {
+     "fuel": 3171,
+     "purchase": 83334
+    },
+    "total": 86505
+   },
+   {
+    "month": "2026-04",
+    "distance": 299,
+    "costs": {
+     "fuel": 2302,
+     "purchase": 83333
+    },
+    "total": 85635
+   },
+   {
+    "month": "2026-05",
+    "distance": 301,
+    "costs": {
+     "fuel": 2333,
+     "purchase": 83333
+    },
+    "total": 85666
+   },
+   {
+    "month": "2026-06",
+    "distance": 299,
+    "costs": {
+     "fuel": 2364,
+     "purchase": 83334
+    },
+    "total": 85698
+   },
+   {
+    "month": "2026-07",
+    "distance": 301,
+    "costs": {
+     "fuel": 2395,
+     "purchase": 83333
+    },
+    "total": 85728
+   },
+   {
+    "month": "2026-08",
+    "distance": 300,
+    "costs": {
+     "fuel": 2426,
+     "purchase": 83333
+    },
+    "total": 85759
+   },
+   {
+    "month": "2026-09",
+    "distance": 39,
+    "costs": {
+     "fuel": 2457,
+     "purchase": 83334
+    },
+    "total": 85791
+   },
+   {
+    "month": "2026-10",
+    "distance": 0,
+    "costs": {
+     "income": -2600000
+    },
+    "total": 0
+   }
+  ],
+  "totals": {
+   "from": "2026-01-31",
+   "to": "2026-10-15",
+   "distance": 2500,
+   "costs": {
+    "fuel": 19688,
+    "income": -2600000,
+    "purchase": 750000
+   },
+   "gross": 769688,
+   "income": 2600000,
+   "net": -1830312,
+   "running": 19688,
+   "per_distance": 7.88,
+   "per_month": 2323,
+   "per_day": 76
+  },
+  "year": {
+   "from": "2026-01-31",
+   "to": "2026-10-15",
+   "distance": 2500,
+   "costs": {
+    "fuel": 19688,
+    "income": -2600000,
+    "purchase": 750000
+   },
+   "gross": 769688,
+   "income": 2600000,
+   "net": -1830312,
+   "running": 19688,
+   "per_distance": 7.88,
+   "per_month": 2323,
+   "per_day": 76
+  },
+  "trips": {
+   "count": 0,
+   "open": 0,
+   "distance": 0,
+   "business": 0,
+   "private": 0,
+   "commute": 0,
+   "costs": 0,
+   "by_purpose": [],
+   "by_month": []
+  },
+  "tires": [],
+  "insights": {
+   "unusual": [],
+   "forecast": {
+    "distance": 0,
+    "fuel": 0,
+    "recurring": 0,
+    "service": 0,
+    "total": 0
+   },
+   "value": {
+    "paid": 3000000,
+    "now": 2600000,
+    "estimated": false,
+    "per_distance": 160,
+    "true_distance": 167.88
+   }
+  },
+  "problems": [
+   {
+    "date": "2026-05-20",
+    "odometer": 300,
+    "earlier": 1300
+   }
+  ]
+ }
+}

@@ -1,0 +1,1254 @@
+{
+ "today": "2026-12-26",
+ "guess": false,
+ "records": [
+  {
+   "id": "c1",
+   "car_id": "c1",
+   "kind": "car",
+   "data": {
+    "name": "Volvo V60",
+    "currency": "PLN",
+    "distance_unit": "km",
+    "volume_unit": "l",
+    "initial_odometer": 121000,
+    "purchase_date": "2025-01-10",
+    "purchase_price": 6500000,
+    "num_tires": 4,
+    "tanks": [
+     {
+      "id": "t1",
+      "category": "gasoline",
+      "capacity": 67500
+     }
+    ]
+   }
+  },
+  {
+   "id": "r00",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2025-01-12T17:10",
+    "odometer": 121640,
+    "volume": 46080,
+    "total": 28570,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Shell"
+   }
+  },
+  {
+   "id": "r01",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2025-02-07T17:11",
+    "odometer": 122317,
+    "volume": 47390,
+    "total": 29714,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Orlen"
+   }
+  },
+  {
+   "id": "r02",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2025-03-05T17:12",
+    "odometer": 123031,
+    "volume": 49266,
+    "total": 31235,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Orlen"
+   }
+  },
+  {
+   "id": "r03",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2025-03-31T17:13",
+    "odometer": 123782,
+    "volume": 49566,
+    "total": 31772,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Shell"
+   }
+  },
+  {
+   "id": "r04",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2025-04-26T17:14",
+    "odometer": 124450,
+    "volume": 42084,
+    "total": 27270,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Orlen"
+   }
+  },
+  {
+   "id": "r05",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2025-05-22T17:15",
+    "odometer": 125155,
+    "volume": 43005,
+    "total": 26663,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Orlen"
+   }
+  },
+  {
+   "id": "r06",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2025-06-17T17:16",
+    "odometer": 125897,
+    "volume": 43778,
+    "total": 27449,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Shell"
+   }
+  },
+  {
+   "id": "r07",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2025-07-13T17:17",
+    "odometer": 126556,
+    "volume": 39540,
+    "total": 25068,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Orlen"
+   }
+  },
+  {
+   "id": "r08",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2025-08-08T17:18",
+    "odometer": 127252,
+    "volume": 43152,
+    "total": 27660,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Orlen"
+   }
+  },
+  {
+   "id": "r09",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2025-09-03T17:19",
+    "odometer": 127985,
+    "volume": 47645,
+    "total": 30874,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Shell",
+    "partial": true
+   }
+  },
+  {
+   "id": "r10",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2025-09-29T17:20",
+    "odometer": 128635,
+    "volume": 44200,
+    "total": 27404,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Orlen"
+   }
+  },
+  {
+   "id": "r11",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2025-10-25T17:21",
+    "odometer": 129322,
+    "volume": 48090,
+    "total": 30152,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Orlen"
+   }
+  },
+  {
+   "id": "r12",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2025-11-20T17:22",
+    "odometer": 130046,
+    "volume": 51404,
+    "total": 32590,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Shell"
+   }
+  },
+  {
+   "id": "r13",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2025-12-16T17:23",
+    "odometer": 130687,
+    "volume": 41024,
+    "total": 26296,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Orlen"
+   }
+  },
+  {
+   "id": "r14",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-01-11T17:24",
+    "odometer": 131365,
+    "volume": 44748,
+    "total": 28997,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Orlen"
+   }
+  },
+  {
+   "id": "r15",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-02-06T17:25",
+    "odometer": 132080,
+    "volume": 49335,
+    "total": 30588,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Shell"
+   }
+  },
+  {
+   "id": "r16",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-03-04T17:26",
+    "odometer": 132832,
+    "volume": 53392,
+    "total": 33477,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Orlen"
+   }
+  },
+  {
+   "id": "r18",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-04-25T17:28",
+    "odometer": 134207,
+    "volume": 44478,
+    "total": 28510,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Shell"
+   }
+  },
+  {
+   "id": "r19",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-05-21T17:29",
+    "odometer": 134950,
+    "volume": 44580,
+    "total": 28888,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Orlen"
+   }
+  },
+  {
+   "id": "r20",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-06-16T17:30",
+    "odometer": 135610,
+    "volume": 38940,
+    "total": 24143,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Orlen"
+   }
+  },
+  {
+   "id": "r21",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-07-12T17:31",
+    "odometer": 136307,
+    "volume": 40426,
+    "total": 25347,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Shell"
+   }
+  },
+  {
+   "id": "r22",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-08-07T17:32",
+    "odometer": 137041,
+    "volume": 44774,
+    "total": 28387,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Orlen"
+   }
+  },
+  {
+   "id": "r23",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-09-02T17:33",
+    "odometer": 137692,
+    "volume": 41013,
+    "total": 26289,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Orlen"
+   }
+  },
+  {
+   "id": "r24",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-09-28T17:34",
+    "odometer": 138380,
+    "volume": 44720,
+    "total": 28979,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Shell"
+   }
+  },
+  {
+   "id": "r25",
+   "car_id": "c1",
+   "kind": "refueling",
+   "data": {
+    "date": "2026-10-24T17:35",
+    "odometer": 139105,
+    "volume": 58725,
+    "total": 36410,
+    "category": "gasoline",
+    "fuel": "Pb95",
+    "station": "Orlen"
+   }
+  },
+  {
+   "id": "k1",
+   "car_id": "c1",
+   "kind": "cost",
+   "data": {
+    "title": "OC/AC",
+    "date": "2025-03-02",
+    "amount": 198000,
+    "category": "insurance",
+    "recurrence": "year",
+    "split": true
+   }
+  },
+  {
+   "id": "k2",
+   "car_id": "c1",
+   "kind": "cost",
+   "data": {
+    "title": "Garage",
+    "date": "2025-01-31",
+    "amount": 15000,
+    "category": "parking",
+    "recurrence": "month",
+    "end_date": "2025-08-31"
+   }
+  },
+  {
+   "id": "k3",
+   "car_id": "c1",
+   "kind": "cost",
+   "data": {
+    "title": "Sold roof box",
+    "date": "2026-05-05",
+    "amount": -40000,
+    "category": "accessories"
+   }
+  },
+  {
+   "id": "s1",
+   "car_id": "c1",
+   "kind": "service",
+   "data": {
+    "title": "Oil and filters",
+    "date": "2025-11-20",
+    "odometer": 130500,
+    "amount": 78000,
+    "workshop": "Local",
+    "parts": [
+     {
+      "name": "Oil 5W-30",
+      "quantity": 6,
+      "price": 30000
+     }
+    ],
+    "reminder_id": "m1"
+   }
+  },
+  {
+   "id": "s2",
+   "car_id": "c1",
+   "kind": "service",
+   "data": {
+    "title": "Front brake pads",
+    "date": "2026-06-28",
+    "amount": 64000,
+    "warranty_until": "2028-06-28"
+   }
+  },
+  {
+   "id": "w1",
+   "car_id": "c1",
+   "kind": "tires",
+   "data": {
+    "manufacturer": "Nokian",
+    "model": "WR",
+    "season": "winter",
+    "quantity": 4,
+    "bought_date": "2025-11-10",
+    "price": 164000,
+    "mounts": [
+     {
+      "date": "2025-11-14",
+      "odometer": 130200,
+      "off_date": "2026-04-02",
+      "off_odometer": 133000
+     }
+    ]
+   }
+  },
+  {
+   "id": "w2",
+   "car_id": "c1",
+   "kind": "tires",
+   "data": {
+    "manufacturer": "Michelin",
+    "season": "summer",
+    "quantity": 4,
+    "bought_date": "2025-01-10",
+    "mounts": [
+     {
+      "date": "2025-01-10",
+      "odometer": 121000,
+      "off_date": "2025-11-14",
+      "off_odometer": 130200
+     },
+     {
+      "date": "2026-04-02",
+      "odometer": 133000
+     }
+    ]
+   }
+  },
+  {
+   "id": "m1",
+   "car_id": "c1",
+   "kind": "reminder",
+   "data": {
+    "title": "Oil change",
+    "type": "service",
+    "after_count": 1,
+    "after_unit": "year",
+    "after_distance": 15000,
+    "start_date": "2025-11-20",
+    "start_odometer": 130500
+   }
+  },
+  {
+   "id": "m2",
+   "car_id": "c1",
+   "kind": "reminder",
+   "data": {
+    "title": "Inspection",
+    "type": "inspection",
+    "due_date": "2027-01-18",
+    "start_date": "2026-01-18",
+    "start_odometer": 132000
+   }
+  },
+  {
+   "id": "m3",
+   "car_id": "c1",
+   "kind": "reminder",
+   "data": {
+    "title": "Wipers",
+    "after_distance": 12000,
+    "start_date": "2025-02-01",
+    "start_odometer": 122000,
+    "snoozed_until": "2026-12-30"
+   }
+  },
+  {
+   "id": "m4",
+   "car_id": "c1",
+   "kind": "reminder",
+   "data": {
+    "title": "Old one",
+    "due_date": "2025-06-01",
+    "start_date": "2025-01-10",
+    "start_odometer": 121000,
+    "done_date": "2025-06-01"
+   }
+  },
+  {
+   "id": "t1",
+   "car_id": "c1",
+   "kind": "trip",
+   "data": {
+    "date": "2026-02-03",
+    "route": "Gda\u0144sk - Warszawa",
+    "purpose": "Client",
+    "odometer_start": 133100,
+    "odometer_end": 133440,
+    "business": 340,
+    "fuel_cost": 14000
+   }
+  },
+  {
+   "id": "t2",
+   "car_id": "c1",
+   "kind": "trip",
+   "data": {
+    "date": "2026-02-05",
+    "route": "Warszawa - Gda\u0144sk",
+    "purpose": "Client",
+    "odometer_start": 133440,
+    "odometer_end": 133790,
+    "business": 300,
+    "private": 50
+   }
+  },
+  {
+   "id": "t3",
+   "car_id": "c1",
+   "kind": "trip",
+   "data": {
+    "date": "2026-12-26",
+    "route": "Gdynia",
+    "odometer_start": 139000
+   }
+  },
+  {
+   "id": "o1",
+   "car_id": "c1",
+   "kind": "odometer",
+   "data": {
+    "date": "2026-12-24",
+    "odometer": 139500
+   }
+  }
+ ],
+ "want": {
+  "today": "2026-12-26",
+  "odometer": 139500,
+  "distance_per_day": 23.56,
+  "deadlines": [
+   {
+    "id": "m1",
+    "title": "Oil change",
+    "type": "service",
+    "due_date": "2026-11-20",
+    "due_odometer": 145500,
+    "days_left": -36,
+    "distance_left": 6000,
+    "expected": "2026-11-20",
+    "state": "overdue",
+    "repeats": true
+   },
+   {
+    "id": "m3",
+    "title": "Wipers",
+    "type": "other",
+    "due_odometer": 134000,
+    "distance_left": -5500,
+    "expected": "2026-12-26",
+    "state": "snoozed",
+    "repeats": true
+   },
+   {
+    "id": "m2",
+    "title": "Inspection",
+    "type": "inspection",
+    "due_date": "2027-01-18",
+    "days_left": 23,
+    "expected": "2027-01-18",
+    "state": "soon",
+    "repeats": false
+   }
+  ],
+  "consumption": [
+   {
+    "category": "gasoline",
+    "points": [
+     {
+      "id": "r00",
+      "date": "2025-01-12T17:10",
+      "odometer": 121640,
+      "distance": 0,
+      "volume": 46080,
+      "total": 28570,
+      "unit_price": 6.2,
+      "consumption": null
+     },
+     {
+      "id": "r01",
+      "date": "2025-02-07T17:11",
+      "odometer": 122317,
+      "distance": 677,
+      "volume": 47390,
+      "total": 29714,
+      "unit_price": 6.27,
+      "consumption": 7
+     },
+     {
+      "id": "r02",
+      "date": "2025-03-05T17:12",
+      "odometer": 123031,
+      "distance": 714,
+      "volume": 49266,
+      "total": 31235,
+      "unit_price": 6.34,
+      "consumption": 6.9
+     },
+     {
+      "id": "r03",
+      "date": "2025-03-31T17:13",
+      "odometer": 123782,
+      "distance": 751,
+      "volume": 49566,
+      "total": 31772,
+      "unit_price": 6.41,
+      "consumption": 6.6
+     },
+     {
+      "id": "r04",
+      "date": "2025-04-26T17:14",
+      "odometer": 124450,
+      "distance": 668,
+      "volume": 42084,
+      "total": 27270,
+      "unit_price": 6.48,
+      "consumption": 6.3
+     },
+     {
+      "id": "r05",
+      "date": "2025-05-22T17:15",
+      "odometer": 125155,
+      "distance": 705,
+      "volume": 43005,
+      "total": 26663,
+      "unit_price": 6.2,
+      "consumption": 6.1
+     },
+     {
+      "id": "r06",
+      "date": "2025-06-17T17:16",
+      "odometer": 125897,
+      "distance": 742,
+      "volume": 43778,
+      "total": 27449,
+      "unit_price": 6.27,
+      "consumption": 5.9
+     },
+     {
+      "id": "r07",
+      "date": "2025-07-13T17:17",
+      "odometer": 126556,
+      "distance": 659,
+      "volume": 39540,
+      "total": 25068,
+      "unit_price": 6.34,
+      "consumption": 6
+     },
+     {
+      "id": "r08",
+      "date": "2025-08-08T17:18",
+      "odometer": 127252,
+      "distance": 696,
+      "volume": 43152,
+      "total": 27660,
+      "unit_price": 6.41,
+      "consumption": 6.2
+     },
+     {
+      "id": "r09",
+      "date": "2025-09-03T17:19",
+      "odometer": 127985,
+      "distance": 733,
+      "volume": 47645,
+      "total": 30874,
+      "unit_price": 6.48,
+      "consumption": null
+     },
+     {
+      "id": "r10",
+      "date": "2025-09-29T17:20",
+      "odometer": 128635,
+      "distance": 650,
+      "volume": 44200,
+      "total": 27404,
+      "unit_price": 6.2,
+      "consumption": 6.64
+     },
+     {
+      "id": "r11",
+      "date": "2025-10-25T17:21",
+      "odometer": 129322,
+      "distance": 687,
+      "volume": 48090,
+      "total": 30152,
+      "unit_price": 6.27,
+      "consumption": 7
+     },
+     {
+      "id": "r12",
+      "date": "2025-11-20T17:22",
+      "odometer": 130046,
+      "distance": 724,
+      "volume": 51404,
+      "total": 32590,
+      "unit_price": 6.34,
+      "consumption": 7.1
+     },
+     {
+      "id": "r13",
+      "date": "2025-12-16T17:23",
+      "odometer": 130687,
+      "distance": 641,
+      "volume": 41024,
+      "total": 26296,
+      "unit_price": 6.41,
+      "consumption": 6.4
+     },
+     {
+      "id": "r14",
+      "date": "2026-01-11T17:24",
+      "odometer": 131365,
+      "distance": 678,
+      "volume": 44748,
+      "total": 28997,
+      "unit_price": 6.48,
+      "consumption": 6.6
+     },
+     {
+      "id": "r15",
+      "date": "2026-02-06T17:25",
+      "odometer": 132080,
+      "distance": 715,
+      "volume": 49335,
+      "total": 30588,
+      "unit_price": 6.2,
+      "consumption": 6.9
+     },
+     {
+      "id": "r16",
+      "date": "2026-03-04T17:26",
+      "odometer": 132832,
+      "distance": 752,
+      "volume": 53392,
+      "total": 33477,
+      "unit_price": 6.27,
+      "consumption": 7.1
+     },
+     {
+      "id": "r18",
+      "date": "2026-04-25T17:28",
+      "odometer": 134207,
+      "distance": 1375,
+      "volume": 44478,
+      "total": 28510,
+      "unit_price": 6.41,
+      "consumption": 3.23
+     },
+     {
+      "id": "r19",
+      "date": "2026-05-21T17:29",
+      "odometer": 134950,
+      "distance": 743,
+      "volume": 44580,
+      "total": 28888,
+      "unit_price": 6.48,
+      "consumption": 6
+     },
+     {
+      "id": "r20",
+      "date": "2026-06-16T17:30",
+      "odometer": 135610,
+      "distance": 660,
+      "volume": 38940,
+      "total": 24143,
+      "unit_price": 6.2,
+      "consumption": 5.9
+     },
+     {
+      "id": "r21",
+      "date": "2026-07-12T17:31",
+      "odometer": 136307,
+      "distance": 697,
+      "volume": 40426,
+      "total": 25347,
+      "unit_price": 6.27,
+      "consumption": 5.8
+     },
+     {
+      "id": "r22",
+      "date": "2026-08-07T17:32",
+      "odometer": 137041,
+      "distance": 734,
+      "volume": 44774,
+      "total": 28387,
+      "unit_price": 6.34,
+      "consumption": 6.1
+     },
+     {
+      "id": "r23",
+      "date": "2026-09-02T17:33",
+      "odometer": 137692,
+      "distance": 651,
+      "volume": 41013,
+      "total": 26289,
+      "unit_price": 6.41,
+      "consumption": 6.3
+     },
+     {
+      "id": "r24",
+      "date": "2026-09-28T17:34",
+      "odometer": 138380,
+      "distance": 688,
+      "volume": 44720,
+      "total": 28979,
+      "unit_price": 6.48,
+      "consumption": 6.5
+     },
+     {
+      "id": "r25",
+      "date": "2026-10-24T17:35",
+      "odometer": 139105,
+      "distance": 725,
+      "volume": 58725,
+      "total": 36410,
+      "unit_price": 6.2,
+      "consumption": 8.1
+     }
+    ],
+    "average": 6.27,
+    "lowest": 3.23,
+    "highest": 8.1,
+    "last": 8.1
+   }
+  ],
+  "months": [
+   {
+    "month": "2025-01",
+    "distance": 1161,
+    "costs": {
+     "fuel": 28570,
+     "parking": 15000,
+     "purchase": 6500000
+    },
+    "total": 6543570
+   },
+   {
+    "month": "2025-02",
+    "distance": 760,
+    "costs": {
+     "fuel": 29714,
+     "parking": 15000
+    },
+    "total": 44714
+   },
+   {
+    "month": "2025-03",
+    "distance": 887,
+    "costs": {
+     "fuel": 63007,
+     "insurance": 16500,
+     "parking": 15000
+    },
+    "total": 94507
+   },
+   {
+    "month": "2025-04",
+    "distance": 778,
+    "costs": {
+     "fuel": 27270,
+     "insurance": 16500,
+     "parking": 15000
+    },
+    "total": 58770
+   },
+   {
+    "month": "2025-05",
+    "distance": 854,
+    "costs": {
+     "fuel": 26663,
+     "insurance": 16500,
+     "parking": 15000
+    },
+    "total": 58163
+   },
+   {
+    "month": "2025-06",
+    "distance": 812,
+    "costs": {
+     "fuel": 27449,
+     "insurance": 16500,
+     "parking": 15000
+    },
+    "total": 58949
+   },
+   {
+    "month": "2025-07",
+    "distance": 813,
+    "costs": {
+     "fuel": 25068,
+     "insurance": 16500,
+     "parking": 15000
+    },
+    "total": 56568
+   },
+   {
+    "month": "2025-08",
+    "distance": 864,
+    "costs": {
+     "fuel": 27660,
+     "insurance": 16500,
+     "parking": 15000
+    },
+    "total": 59160
+   },
+   {
+    "month": "2025-09",
+    "distance": 759,
+    "costs": {
+     "fuel": 58278,
+     "insurance": 16500
+    },
+    "total": 74778
+   },
+   {
+    "month": "2025-10",
+    "distance": 941,
+    "costs": {
+     "fuel": 30152,
+     "insurance": 16500
+    },
+    "total": 46652
+   },
+   {
+    "month": "2025-11",
+    "distance": 950,
+    "costs": {
+     "fuel": 32590,
+     "insurance": 16500,
+     "service": 78000,
+     "tires": 164000
+    },
+    "total": 291090
+   },
+   {
+    "month": "2025-12",
+    "distance": 525,
+    "costs": {
+     "fuel": 26296,
+     "insurance": 16500
+    },
+    "total": 42796
+   },
+   {
+    "month": "2026-01",
+    "distance": 2156,
+    "costs": {
+     "fuel": 28997,
+     "insurance": 16500
+    },
+    "total": 45497
+   },
+   {
+    "month": "2026-02",
+    "distance": 657,
+    "costs": {
+     "fuel": 30588,
+     "insurance": 16500
+    },
+    "total": 47088
+   },
+   {
+    "month": "2026-03",
+    "distance": 163,
+    "costs": {
+     "fuel": 33477,
+     "insurance": 16500
+    },
+    "total": 49977
+   },
+   {
+    "month": "2026-04",
+    "distance": 298,
+    "costs": {
+     "fuel": 28510,
+     "insurance": 16500
+    },
+    "total": 45010
+   },
+   {
+    "month": "2026-05",
+    "distance": 851,
+    "costs": {
+     "fuel": 28888,
+     "income": -40000,
+     "insurance": 16500
+    },
+    "total": 45388
+   },
+   {
+    "month": "2026-06",
+    "distance": 783,
+    "costs": {
+     "fuel": 24143,
+     "insurance": 16500,
+     "service": 64000
+    },
+    "total": 104643
+   },
+   {
+    "month": "2026-07",
+    "distance": 860,
+    "costs": {
+     "fuel": 25347,
+     "insurance": 16500
+    },
+    "total": 41847
+   },
+   {
+    "month": "2026-08",
+    "distance": 795,
+    "costs": {
+     "fuel": 28387,
+     "insurance": 16500
+    },
+    "total": 44887
+   },
+   {
+    "month": "2026-09",
+    "distance": 797,
+    "costs": {
+     "fuel": 55268,
+     "insurance": 16500
+    },
+    "total": 71768
+   },
+   {
+    "month": "2026-10",
+    "distance": 693,
+    "costs": {
+     "fuel": 36410,
+     "insurance": 16500
+    },
+    "total": 52910
+   },
+   {
+    "month": "2026-11",
+    "distance": 194,
+    "costs": {
+     "insurance": 16500
+    },
+    "total": 16500
+   },
+   {
+    "month": "2026-12",
+    "distance": 149,
+    "costs": {
+     "insurance": 16500
+    },
+    "total": 16500
+   }
+  ],
+  "totals": {
+   "from": "2025-01-10",
+   "to": "2026-12-26",
+   "distance": 18500,
+   "costs": {
+    "fuel": 722732,
+    "income": -40000,
+    "insurance": 363000,
+    "parking": 120000,
+    "purchase": 6500000,
+    "service": 142000,
+    "tires": 164000
+   },
+   "gross": 8011732,
+   "income": 40000,
+   "net": 7971732,
+   "running": 1511732,
+   "per_distance": 81.72,
+   "per_month": 64264,
+   "per_day": 2111
+  },
+  "year": {
+   "from": "2026-01-01",
+   "to": "2026-12-26",
+   "distance": 8396,
+   "costs": {
+    "fuel": 320015,
+    "income": -40000,
+    "insurance": 198000,
+    "service": 64000
+   },
+   "gross": 582015,
+   "income": 40000,
+   "net": 542015,
+   "running": 582015,
+   "per_distance": 69.32,
+   "per_month": 49209,
+   "per_day": 1617
+  },
+  "trips": {
+   "count": 2,
+   "open": 1,
+   "distance": 690,
+   "business": 640,
+   "private": 50,
+   "commute": 0,
+   "costs": 14000,
+   "by_purpose": [
+    {
+     "key": "Client",
+     "count": 2,
+     "distance": 690
+    }
+   ],
+   "by_month": [
+    {
+     "key": "2026-02",
+     "count": 2,
+     "distance": 690
+    }
+   ]
+  },
+  "tires": [
+   {
+    "id": "w2",
+    "name": "Michelin",
+    "season": "summer",
+    "state": "mounted",
+    "distance": 15700,
+    "days": 576
+   },
+   {
+    "id": "w1",
+    "name": "Nokian WR",
+    "season": "winter",
+    "state": "stored",
+    "distance": 2800,
+    "days": 139
+   }
+  ],
+  "insights": {
+   "unusual": [
+    {
+     "refueling_id": "r18",
+     "date": "2026-04-25",
+     "consumption": 3.23,
+     "usual": 6.62,
+     "percent": -51
+    },
+    {
+     "refueling_id": "r25",
+     "date": "2026-10-24",
+     "consumption": 8.1,
+     "usual": 6.2,
+     "percent": 31
+    }
+   ],
+   "forecast": {
+    "distance": 8599,
+    "fuel": 312244,
+    "recurring": 198000,
+    "service": 156210,
+    "total": 666454
+   },
+   "value": {
+    "paid": 6500000,
+    "now": 4728751,
+    "estimated": true,
+    "per_distance": 95.74,
+    "true_distance": 177.46
+   }
+  },
+  "problems": [
+   {
+    "date": "2025-11-20",
+    "odometer": 130046,
+    "earlier": 130200
+   },
+   {
+    "date": "2026-02-06",
+    "odometer": 132080,
+    "earlier": 133790
+   },
+   {
+    "date": "2026-03-04",
+    "odometer": 132832,
+    "earlier": 133790
+   },
+   {
+    "date": "2026-04-02",
+    "odometer": 133000,
+    "earlier": 133790
+   },
+   {
+    "date": "2026-12-26",
+    "odometer": 139000,
+    "earlier": 139500
+   }
+  ]
+ }
+}

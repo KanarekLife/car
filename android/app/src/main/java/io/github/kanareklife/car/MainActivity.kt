@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
+import io.github.kanareklife.car.data.address
 import io.github.kanareklife.car.ui.AppUi
 import io.github.kanareklife.car.ui.Request
 import kotlinx.coroutines.launch
@@ -18,13 +19,14 @@ import kotlinx.coroutines.launch
 class MainActivity : ComponentActivity() {
     private var request by mutableStateOf<Request?>(null)
     private var signInError by mutableStateOf("")
+    private var server by mutableStateOf("")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Every page starts with dark asphalt, so the status bar always has light icons.
         enableEdgeToEdge(SystemBarStyle.dark(Color.TRANSPARENT))
         if (savedInstanceState == null) handle(intent)
-        setContent { AppUi(repo, request, signInError) }
+        setContent { AppUi(repo, request, signInError, server) }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -46,6 +48,8 @@ class MainActivity : ComponentActivity() {
         if (uri.scheme != "carapp") return
         when (uri.host) {
             "open" -> request = Request(uri.lastPathSegment?.takeIf { it in PAGES } ?: return, uri.getQueryParameter("car"), System.nanoTime())
+            // From the server's settings page. Only fills in the address: people see it before they sign in.
+            "server" -> server = address(uri.getQueryParameter("url").orEmpty())
             "auth" -> lifecycleScope.launch {
                 signInError = try {
                     repo.session.finish(uri, repo.api)

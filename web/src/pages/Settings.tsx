@@ -84,7 +84,11 @@ export function Settings() {
       </div>
       <a className="button" href="/android">
         Download the app
+      </a>{" "}
+      <a className="button" href={`carapp://server?url=${encodeURIComponent(me!.url)}`}>
+        Connect this phone
       </a>
+      <p>Connect opens the installed app with this server filled in. You can also type {me!.url} there.</p>
       {devices.data?.length === 0 && <p>No phone is signed in.</p>}
       {devices.data?.map((d) => (
         <div key={d.id} className="line">

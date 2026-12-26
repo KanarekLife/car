@@ -39,7 +39,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import io.github.kanareklife.car.BuildConfig
 import io.github.kanareklife.car.core.Kind
 import io.github.kanareklife.car.core.Rec
 import io.github.kanareklife.car.core.num
@@ -65,12 +64,12 @@ data class Request(val page: String, val car: String?, val nr: Long)
 private val TABS = listOf("road" to "Road", "reports" to "Reports", "service" to "Service", "trips" to "Trips", "more" to "More")
 
 @Composable
-fun AppUi(repo: Repo, request: Request?, signInError: String) {
+fun AppUi(repo: Repo, request: Request?, signInError: String, server: String) {
     val state by repo.state.collectAsStateWithLifecycle()
     CarTheme(state.prefs.theme) {
         Box(Modifier.fillMaxSize().background(colors.page)) {
             when {
-                !state.signedIn -> SignIn(repo, signInError.ifEmpty { state.error })
+                !state.signedIn -> SignIn(repo, signInError.ifEmpty { state.error }, server)
                 state.loaded -> Main(repo, state, request)
             }
         }
@@ -78,19 +77,22 @@ fun AppUi(repo: Repo, request: Request?, signInError: String) {
 }
 
 @Composable
-private fun SignIn(repo: Repo, error: String) {
+private fun SignIn(repo: Repo, error: String, linked: String) {
     val context = LocalContext.current
-    var server by remember { mutableStateOf(repo.session.server) }
+    var server by remember(linked) { mutableStateOf(linked.ifEmpty { repo.session.server }) }
     var failed by remember { mutableStateOf("") }
     Column(Modifier.fillMaxSize().road(colors.asphalt, colors.onAsphalt).statusBarsPadding().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(48.dp, 40.dp, 20.dp, 24.dp), Arrangement.spacedBy(16.dp)) {
         Sign { Text("Car", style = Type.title, color = colors.onSign); Text("Fuel, service, trips and what is due next, also without a connection.", color = colors.onSign) }
         val problem = failed.ifEmpty { error }
         if (problem != "") Card { Text(problem) }
-        Button("Sign in", Modifier.fillMaxWidth(), Look.ACTION) {
+        Card {
+            TextRow("Server", server) { server = it }
+            Text("The address where you open Car in a browser", style = Type.small, color = colors.muted)
+        }
+        Button("Sign in", Modifier.fillMaxWidth(), Look.ACTION, enabled = server.isNotBlank()) {
             repo.session.server = server
             failed = runCatching { repo.session.signIn(context) }.fold({ "" }, { "The sign-in page can't be opened. Install a web browser." })
         }
-        if (BuildConfig.DEBUG) Card { TextRow("Server", server) { server = it } }
     }
 }
 

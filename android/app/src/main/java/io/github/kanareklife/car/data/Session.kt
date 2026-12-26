@@ -15,13 +15,16 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 
+/** A server's address as people type it: https unless they say otherwise. */
+fun address(s: String) = s.trim().trimEnd('/').let { if (it == "" || "://" in it) it else "https://$it" }
+
 /** Where the app is signed in. The file is private to the app and left out of backups. */
 class Session(context: Context) {
     val store = context.getSharedPreferences("session", Context.MODE_PRIVATE)
 
     var server: String
         get() = store.getString("server", null) ?: BuildConfig.SERVER
-        set(v) = store.edit { putString("server", v.trim().trimEnd('/')) }
+        set(v) = store.edit { putString("server", address(v)) }
     var token: String?
         get() = store.getString("token", null)
         set(v) = store.edit(commit = true) { putString("token", v) }
